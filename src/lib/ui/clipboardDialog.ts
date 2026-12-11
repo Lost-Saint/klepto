@@ -29,6 +29,7 @@ import { ImageItem } from './items/imageItem.js';
 import { LinkItem } from './items/linkItem.js';
 import { TextItem } from './items/textItem.js';
 import { CenterBox, CollapsibleHeaderLayout, FitConstraint } from './layout.js';
+import { openPopupMenu } from './popupMenu.js';
 import { SearchEntry, type SearchQuery } from './searchEntry.js';
 
 const ANIMATION_TIME = 150;
@@ -603,7 +604,7 @@ export class ClipboardDialog extends St.Widget {
 
 				Main.layoutManager.setDummyCursorGeometry(x, y, w, h);
 				this._clipboardItemMenu.entry = entry;
-				this._clipboardItemMenu.open(BoxPointer.PopupAnimation.SLIDE);
+				openPopupMenu(this._clipboardItemMenu, BoxPointer.PopupAnimation.SLIDE);
 			},
 			this,
 		);

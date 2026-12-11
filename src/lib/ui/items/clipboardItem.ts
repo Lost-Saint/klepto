@@ -10,6 +10,7 @@ import { flagsParamSpec, registerClass } from '../../common/gjs.js';
 import type { Icon } from '../../common/icons.js';
 import { MiddleClickAction } from '../../common/settings.js';
 import { ClipboardEntry } from '../../database/database.js';
+import { VERSION } from '../../misc/compatibility.js';
 import { Shortcut } from '../../misc/shortcuts.js';
 import type { SearchQuery } from '../searchEntry.js';
 import { ClipboardItemHeader } from './clipboardItemHeader.js';
@@ -306,33 +307,7 @@ export class ClipboardItem extends St.Button {
 }
 
 // Based on https://gitlab.gnome.org/GNOME/mutter/-/blob/8b5c757bea75b7712bbe09c2018a8eb15b4d22cc/src/compositor/meta-background-content.c
-@registerClass()
-class HoleEffect extends Shell.GLSLEffect {
-	private readonly _sizeLocation: number;
-	private readonly _holeBoxLocation: number;
-
-	constructor(private target: Clutter.Actor) {
-		super();
-
-		this._sizeLocation = this.get_uniform_location('size');
-		this._holeBoxLocation = this.get_uniform_location('hole_box');
-
-		target.connectObject('notify::allocation', () => this.queue_repaint(), this);
-	}
-
-	override vfunc_paint_target(node: Clutter.PaintNode, paintContext: Clutter.PaintContext): void {
-		const size = this.actor.get_transformed_size();
-		this.set_uniform_float(this._sizeLocation, 2, size);
-
-		const position = this.target.apply_relative_transform_to_point(this.actor, new Graphene.Point3D());
-		const [width, height] = this.target.get_transformed_size();
-		this.set_uniform_float(this._holeBoxLocation, 4, [position.x - 1.5, position.y + 1, width + 2, height + 1]);
-
-		super.vfunc_paint_target(node, paintContext);
-	}
-
-	override vfunc_build_pipeline(): void {
-		const dec = `
+const holeShaderDeclarations = `
 			uniform sampler2D tex;
 			uniform vec2 size;
 			uniform vec4 hole_box;
@@ -374,7 +349,7 @@ class HoleEffect extends Shell.GLSLEffect {
 				return circle_bounds(p, center, radius);
 			}`;
 
-		const src = `
+const holeShaderSource = `
 			vec2 uv = cogl_tex_coord_in[0].xy;
 			vec2 p = size * cogl_tex_coord_in[0].xy;
 			vec4 c = cogl_color_in * texture2D(tex, uv);
@@ -389,6 +364,76 @@ class HoleEffect extends Shell.GLSLEffect {
 			float alpha = rounded_rect_coverage(p, bounds, radius);
 			cogl_color_out = vec4(c.rgb * alpha, min(alpha, c.a));`;
 
-		this.add_glsl_snippet(Cogl.SnippetHook.FRAGMENT, dec, src, true);
+type ShaderFloatValues = [number, number] | [number, number, number, number];
+
+function setShaderFloat(effect: Clutter.ShaderEffect, name: string, values: ShaderFloatValues): void {
+	const setUniformFloat = Reflect.get(effect, 'set_uniform_float');
+	if (typeof setUniformFloat !== 'function') {
+		throw new Error('Clutter.ShaderEffect.set_uniform_float() is unavailable');
 	}
+
+	// total_count is the array length of `value`, so GJS infers it from the array.
+	Reflect.apply(setUniformFloat, effect, [name, values.length, values]);
+}
+
+type HoleEffectConstructor = new (target: Clutter.Actor) => Clutter.Effect;
+let HoleEffect: HoleEffectConstructor;
+
+if (VERSION >= 51) {
+	@registerClass()
+	class Shell51HoleEffect extends Clutter.ShaderEffect {
+		constructor(private target: Clutter.Actor) {
+			super();
+			target.connectObject('notify::allocation', () => this.queue_repaint(), this);
+		}
+
+		override vfunc_paint_target(node: Clutter.PaintNode, paintContext: Clutter.PaintContext): void {
+			const size = this.actor.get_transformed_size();
+			setShaderFloat(this, 'size', size);
+
+			const position = this.target.apply_relative_transform_to_point(this.actor, new Graphene.Point3D());
+			const [width, height] = this.target.get_transformed_size();
+			setShaderFloat(this, 'hole_box', [position.x - 1.5, position.y + 1, width + 2, height + 1]);
+
+			super.vfunc_paint_target(node, paintContext);
+		}
+
+		vfunc_get_static_snippet(): Cogl.Snippet {
+			const snippet = Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT, holeShaderDeclarations, null);
+			snippet.set_replace(holeShaderSource);
+			return snippet;
+		}
+	}
+
+	HoleEffect = Shell51HoleEffect;
+} else {
+	@registerClass()
+	class LegacyHoleEffect extends Shell.GLSLEffect {
+		private readonly _sizeLocation: number;
+		private readonly _holeBoxLocation: number;
+
+		constructor(private target: Clutter.Actor) {
+			super();
+			this._sizeLocation = this.get_uniform_location('size');
+			this._holeBoxLocation = this.get_uniform_location('hole_box');
+			target.connectObject('notify::allocation', () => this.queue_repaint(), this);
+		}
+
+		override vfunc_paint_target(node: Clutter.PaintNode, paintContext: Clutter.PaintContext): void {
+			const size = this.actor.get_transformed_size();
+			this.set_uniform_float(this._sizeLocation, 2, size);
+
+			const position = this.target.apply_relative_transform_to_point(this.actor, new Graphene.Point3D());
+			const [width, height] = this.target.get_transformed_size();
+			this.set_uniform_float(this._holeBoxLocation, 4, [position.x - 1.5, position.y + 1, width + 2, height + 1]);
+
+			super.vfunc_paint_target(node, paintContext);
+		}
+
+		override vfunc_build_pipeline(): void {
+			this.add_glsl_snippet(Cogl.SnippetHook.FRAGMENT, holeShaderDeclarations, holeShaderSource, true);
+		}
+	}
+
+	HoleEffect = LegacyHoleEffect;
 }

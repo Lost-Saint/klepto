@@ -13,6 +13,7 @@ import { ItemType } from '../../common/constants.js';
 import { registerClass } from '../../common/gjs.js';
 import { Icon, loadIcon } from '../../common/icons.js';
 import type { ClipboardEntry, CodeMetadata, Language } from '../../database/database.js';
+import { openPopupMenu } from '../popupMenu.js';
 
 /** Entry with proper height for multiline text and event forwarding */
 @registerClass()
@@ -244,7 +245,7 @@ export class LanguageButton extends St.Button {
 	}
 
 	override vfunc_clicked(_clicked_button: number) {
-		this._popupMenu.open(BoxPointer.PopupAnimation.FULL);
+		openPopupMenu(this._popupMenu, BoxPointer.PopupAnimation.FULL);
 	}
 
 	override destroy() {

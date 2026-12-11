@@ -111,20 +111,27 @@ export class ClipboardEntryTracker {
 	}
 
 	private async initSqlite(file: Gio.File | null, showError: boolean): Promise<ClipboardEntry[] | null> {
-		try {
-			// Check if DEBUG_KLEPTO_GDA_VERSION is set
-			const environment = GLib.get_environ();
-			const gdaVersion = GLib.environ_getenv(environment, 'DEBUG_KLEPTO_GDA_VERSION');
-			if (gdaVersion) {
-				imports.package.require({ Gda: gdaVersion });
-			}
-		} catch (err) {
-			this.ext.logger.warn(err);
-		}
-
 		let gda: typeof Gda;
 		try {
-			gda = (await import('gi://Gda')).default;
+			// Select the installed typelib explicitly; imports.package.require is
+			// part of GJS's legacy module system and is unavailable in Shell ESM.
+			const environment = GLib.get_environ();
+			const gdaVersion = GLib.environ_getenv(environment, 'DEBUG_KLEPTO_GDA_VERSION');
+			const gdaModule =
+				gdaVersion === '5.0'
+					? await import('gi://Gda?version=5.0')
+					: gdaVersion === '6.0'
+						? await import('gi://Gda?version=6.0')
+						: await import('gi://Gda');
+			const gdaVersionLoaded = gdaModule.default.__version__;
+			if (gdaVersionLoaded !== '5.0' && gdaVersionLoaded !== '6.0') {
+				throw new Error(`Unsupported Gda version ${gdaVersionLoaded}`);
+			}
+
+			// Gda 5 and 6 have separate declaration namespaces; GdaDatabase
+			// handles their runtime API differences with feature checks. The
+			// version guard above keeps this cast at that GI compatibility seam.
+			gda = gdaModule.default as typeof Gda;
 		} catch {
 			this.ext.logger.error(`Failed to load Gda`);
 
