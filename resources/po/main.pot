@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Klepto\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 23:34+0000\n"
+"POT-Creation-Date: 2026-12-11 23:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1798,43 +1798,43 @@ msgstr ""
 msgid "No Items Found"
 msgstr ""
 
-#: src/lib/ui/searchEntry.ts:156
+#: src/lib/ui/searchEntry.ts:157
 msgid "__All"
 msgstr ""
 
-#: src/lib/ui/searchEntry.ts:160
+#: src/lib/ui/searchEntry.ts:161
 msgid "__Text"
 msgstr ""
 
-#: src/lib/ui/searchEntry.ts:161
+#: src/lib/ui/searchEntry.ts:162
 msgid "__Code"
 msgstr ""
 
-#: src/lib/ui/searchEntry.ts:162
+#: src/lib/ui/searchEntry.ts:163
 msgid "__Image"
 msgstr ""
 
-#: src/lib/ui/searchEntry.ts:163
+#: src/lib/ui/searchEntry.ts:164
 msgid "__File"
 msgstr ""
 
-#: src/lib/ui/searchEntry.ts:164
+#: src/lib/ui/searchEntry.ts:165
 msgid "File__s"
 msgstr ""
 
-#: src/lib/ui/searchEntry.ts:165
+#: src/lib/ui/searchEntry.ts:166
 msgid "__Link"
 msgstr ""
 
-#: src/lib/ui/searchEntry.ts:166
+#: src/lib/ui/searchEntry.ts:167
 msgid "C__haracter"
 msgstr ""
 
-#: src/lib/ui/searchEntry.ts:167
+#: src/lib/ui/searchEntry.ts:168
 msgid "Colo__r"
 msgstr ""
 
-#: src/lib/ui/searchEntry.ts:283
+#: src/lib/ui/searchEntry.ts:284
 msgid "Type to search"
 msgstr ""
 

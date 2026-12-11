@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Klepto\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 23:34+0000\n"
+"POT-Creation-Date: 2026-12-11 23:35+0000\n"
 "PO-Revision-Date: 2026-03-26 22:19+0100\n"
 "Last-Translator: Christian Lauinger <christian@lauinger-clan.de>\n"
 "Language-Team: \n"
@@ -1857,43 +1857,43 @@ msgstr "Zwischenablage ist leer"
 msgid "No Items Found"
 msgstr "Keine Elemente gefunden"
 
-#: src/lib/ui/searchEntry.ts:156
+#: src/lib/ui/searchEntry.ts:157
 msgid "__All"
 msgstr "__Alle"
 
-#: src/lib/ui/searchEntry.ts:160
+#: src/lib/ui/searchEntry.ts:161
 msgid "__Text"
 msgstr "__Text"
 
-#: src/lib/ui/searchEntry.ts:161
+#: src/lib/ui/searchEntry.ts:162
 msgid "__Code"
 msgstr "__Code"
 
-#: src/lib/ui/searchEntry.ts:162
+#: src/lib/ui/searchEntry.ts:163
 msgid "__Image"
 msgstr "__Bild"
 
-#: src/lib/ui/searchEntry.ts:163
+#: src/lib/ui/searchEntry.ts:164
 msgid "__File"
 msgstr "__Datei"
 
-#: src/lib/ui/searchEntry.ts:164
+#: src/lib/ui/searchEntry.ts:165
 msgid "File__s"
 msgstr "Dateie__n"
 
-#: src/lib/ui/searchEntry.ts:165
+#: src/lib/ui/searchEntry.ts:166
 msgid "__Link"
 msgstr "__Link"
 
-#: src/lib/ui/searchEntry.ts:166
+#: src/lib/ui/searchEntry.ts:167
 msgid "C__haracter"
 msgstr "Z__eichen"
 
-#: src/lib/ui/searchEntry.ts:167
+#: src/lib/ui/searchEntry.ts:168
 msgid "Colo__r"
 msgstr "Fa__rbe"
 
-#: src/lib/ui/searchEntry.ts:283
+#: src/lib/ui/searchEntry.ts:284
 msgid "Type to search"
 msgstr "Zum Suchen tippen"
 
