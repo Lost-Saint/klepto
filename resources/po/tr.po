@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Klepto\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 18:35+0000\n"
+"POT-Creation-Date: 2026-12-11 23:34+0000\n"
 "PO-Revision-Date: 2026-03-18 07:29+0300\n"
 "Last-Translator: Muha Aliss <muhaaliss@pm.me>\n"
 "Language-Team: Turkish\n"
@@ -68,20 +68,20 @@ msgstr "Oklch"
 msgid "QR Code"
 msgstr "QR Kodu"
 
-#: src/lib/database/entryTracker.ts:133 src/lib/database/entryTracker.ts:148
+#: src/lib/database/entryTracker.ts:140 src/lib/database/entryTracker.ts:155
 msgid "Failed to load Gda"
 msgstr "Gda yüklenemedi"
 
-#: src/lib/database/entryTracker.ts:134 src/lib/database/entryTracker.ts:148
-#: src/lib/database/entryTracker.ts:164
+#: src/lib/database/entryTracker.ts:141 src/lib/database/entryTracker.ts:155
+#: src/lib/database/entryTracker.ts:171
 msgid "Clipboard history will be disabled"
 msgstr "Pano geçmişi devre dışı bırakılacak"
 
-#: src/lib/database/entryTracker.ts:135
+#: src/lib/database/entryTracker.ts:142
 msgid "Disable Warning"
 msgstr "Uyarıyı Devre Dışı Bırak"
 
-#: src/lib/database/entryTracker.ts:164
+#: src/lib/database/entryTracker.ts:171
 msgid "Failed to load JSON"
 msgstr ""
 
@@ -126,8 +126,8 @@ msgstr "Renk Kopyalandı"
 #: src/lib/preferences/general/feedbackSettings.ts:257
 #: src/lib/preferences/general/feedbackSettings.ts:306
 #: src/lib/preferences/shortcuts/itemShortcuts.ts:37
-#: src/lib/ui/components/editDialog.ts:216
-#: src/lib/ui/components/editDialog.ts:243
+#: src/lib/ui/components/editDialog.ts:217
+#: src/lib/ui/components/editDialog.ts:244
 msgid "None"
 msgstr "Hiçbiri"
 
@@ -217,7 +217,7 @@ msgstr "Hangi türlere izin verileceğini seç"
 #: src/lib/preferences/dependencies/dependencies.ts:222
 #: src/lib/preferences/general/appExclusionSettings.ts:169
 #: src/lib/preferences/shortcuts/shortcutRow.ts:129
-#: src/lib/ui/components/editDialog.ts:305 src/lib/ui/indicator.ts:45
+#: src/lib/ui/components/editDialog.ts:306 src/lib/ui/indicator.ts:45
 msgid "Cancel"
 msgstr "İptal"
 
@@ -347,7 +347,7 @@ msgid "Edit Action"
 msgstr "Eylemi Düzenle"
 
 #: src/lib/preferences/actions/actionDialog.ts:660
-#: src/lib/ui/components/editDialog.ts:312
+#: src/lib/ui/components/editDialog.ts:313
 msgid "Save"
 msgstr "Kaydet"
 
@@ -359,7 +359,7 @@ msgstr "Alt Menü Ekle"
 #: src/lib/preferences/actions/actionSubMenuDialog.ts:78
 #: src/lib/preferences/actions/actionsGroup.ts:123
 #: src/lib/preferences/actions/actionsGroup.ts:422
-#: src/lib/ui/components/clipboardItemMenu.ts:92
+#: src/lib/ui/components/clipboardItemMenu.ts:93
 msgid "Edit"
 msgstr "Düzenle"
 
@@ -1488,7 +1488,7 @@ msgstr ""
 "pano geçmişine ne yapılacağını seç"
 
 #: src/lib/preferences/general/historySettings.ts:135
-#: src/lib/ui/clipboardDialog.ts:127 src/lib/ui/clipboardDialog.ts:232
+#: src/lib/ui/clipboardDialog.ts:128 src/lib/ui/clipboardDialog.ts:233
 #: src/lib/ui/indicator.ts:52
 msgid "Clear"
 msgstr "Temizle"
@@ -1761,7 +1761,7 @@ msgstr "Eksik Dosya"
 msgid "Error"
 msgstr "Hata"
 
-#: src/lib/ui/components/editDialog.ts:268
+#: src/lib/ui/components/editDialog.ts:269
 msgid "Edit Clipboard Item"
 msgstr "Pano Öğesini Düzenle"
 
@@ -1834,43 +1834,43 @@ msgstr "Pano Boş"
 msgid "No Items Found"
 msgstr "Öğe Bulunamadı"
 
-#: src/lib/ui/searchEntry.ts:155
+#: src/lib/ui/searchEntry.ts:156
 msgid "__All"
 msgstr "__Hepsi"
 
-#: src/lib/ui/searchEntry.ts:159
+#: src/lib/ui/searchEntry.ts:160
 msgid "__Text"
 msgstr "__Metin"
 
-#: src/lib/ui/searchEntry.ts:160
+#: src/lib/ui/searchEntry.ts:161
 msgid "__Code"
 msgstr "__Kod"
 
-#: src/lib/ui/searchEntry.ts:161
+#: src/lib/ui/searchEntry.ts:162
 msgid "__Image"
 msgstr "__Resim"
 
-#: src/lib/ui/searchEntry.ts:162
+#: src/lib/ui/searchEntry.ts:163
 msgid "__File"
 msgstr "__Dosya"
 
-#: src/lib/ui/searchEntry.ts:163
+#: src/lib/ui/searchEntry.ts:164
 msgid "File__s"
 msgstr "Dosy__alar"
 
-#: src/lib/ui/searchEntry.ts:164
+#: src/lib/ui/searchEntry.ts:165
 msgid "__Link"
 msgstr "__Bağlantı"
 
-#: src/lib/ui/searchEntry.ts:165
+#: src/lib/ui/searchEntry.ts:166
 msgid "C__haracter"
 msgstr "K__arakter"
 
-#: src/lib/ui/searchEntry.ts:166
+#: src/lib/ui/searchEntry.ts:167
 msgid "Colo__r"
 msgstr "Re__nk"
 
-#: src/lib/ui/searchEntry.ts:282
+#: src/lib/ui/searchEntry.ts:283
 msgid "Type to search"
 msgstr "Aramak için yaz"
 

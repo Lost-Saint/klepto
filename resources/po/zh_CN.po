@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Klepto\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 18:35+0000\n"
+"POT-Creation-Date: 2026-12-11 23:34+0000\n"
 "PO-Revision-Date: 2025-12-19 18:30+0800\n"
 "Last-Translator: everyx <lunt.luo@gmail.com>\n"
 "Language-Team: Chinese (China)\n"
@@ -68,20 +68,20 @@ msgstr "Oklch"
 msgid "QR Code"
 msgstr "二维码"
 
-#: src/lib/database/entryTracker.ts:133 src/lib/database/entryTracker.ts:148
+#: src/lib/database/entryTracker.ts:140 src/lib/database/entryTracker.ts:155
 msgid "Failed to load Gda"
 msgstr "加载 Gda 失败"
 
-#: src/lib/database/entryTracker.ts:134 src/lib/database/entryTracker.ts:148
-#: src/lib/database/entryTracker.ts:164
+#: src/lib/database/entryTracker.ts:141 src/lib/database/entryTracker.ts:155
+#: src/lib/database/entryTracker.ts:171
 msgid "Clipboard history will be disabled"
 msgstr "剪贴板历史将被禁用"
 
-#: src/lib/database/entryTracker.ts:135
+#: src/lib/database/entryTracker.ts:142
 msgid "Disable Warning"
 msgstr "禁用警告"
 
-#: src/lib/database/entryTracker.ts:164
+#: src/lib/database/entryTracker.ts:171
 msgid "Failed to load JSON"
 msgstr ""
 
@@ -125,8 +125,8 @@ msgstr "已复制颜色"
 #: src/lib/preferences/general/feedbackSettings.ts:257
 #: src/lib/preferences/general/feedbackSettings.ts:306
 #: src/lib/preferences/shortcuts/itemShortcuts.ts:37
-#: src/lib/ui/components/editDialog.ts:216
-#: src/lib/ui/components/editDialog.ts:243
+#: src/lib/ui/components/editDialog.ts:217
+#: src/lib/ui/components/editDialog.ts:244
 msgid "None"
 msgstr "无"
 
@@ -216,7 +216,7 @@ msgstr "选择哪些类型被允许"
 #: src/lib/preferences/dependencies/dependencies.ts:222
 #: src/lib/preferences/general/appExclusionSettings.ts:169
 #: src/lib/preferences/shortcuts/shortcutRow.ts:129
-#: src/lib/ui/components/editDialog.ts:305 src/lib/ui/indicator.ts:45
+#: src/lib/ui/components/editDialog.ts:306 src/lib/ui/indicator.ts:45
 msgid "Cancel"
 msgstr "取消"
 
@@ -344,7 +344,7 @@ msgid "Edit Action"
 msgstr "编辑动作"
 
 #: src/lib/preferences/actions/actionDialog.ts:660
-#: src/lib/ui/components/editDialog.ts:312
+#: src/lib/ui/components/editDialog.ts:313
 msgid "Save"
 msgstr "保存"
 
@@ -356,7 +356,7 @@ msgstr "添加子菜单"
 #: src/lib/preferences/actions/actionSubMenuDialog.ts:78
 #: src/lib/preferences/actions/actionsGroup.ts:123
 #: src/lib/preferences/actions/actionsGroup.ts:422
-#: src/lib/ui/components/clipboardItemMenu.ts:92
+#: src/lib/ui/components/clipboardItemMenu.ts:93
 msgid "Edit"
 msgstr "编辑"
 
@@ -1465,7 +1465,7 @@ msgid ""
 msgstr "选择系统重启、注销或关机时对剪贴板历史记录的操作"
 
 #: src/lib/preferences/general/historySettings.ts:135
-#: src/lib/ui/clipboardDialog.ts:127 src/lib/ui/clipboardDialog.ts:232
+#: src/lib/ui/clipboardDialog.ts:128 src/lib/ui/clipboardDialog.ts:233
 #: src/lib/ui/indicator.ts:52
 msgid "Clear"
 msgstr "清除"
@@ -1731,7 +1731,7 @@ msgstr "文件丢失"
 msgid "Error"
 msgstr "错误"
 
-#: src/lib/ui/components/editDialog.ts:268
+#: src/lib/ui/components/editDialog.ts:269
 msgid "Edit Clipboard Item"
 msgstr "编辑剪贴板项目"
 
@@ -1801,43 +1801,43 @@ msgstr "剪贴板是空的"
 msgid "No Items Found"
 msgstr "未找到项目"
 
-#: src/lib/ui/searchEntry.ts:155
+#: src/lib/ui/searchEntry.ts:156
 msgid "__All"
 msgstr "全部(_A)"
 
-#: src/lib/ui/searchEntry.ts:159
+#: src/lib/ui/searchEntry.ts:160
 msgid "__Text"
 msgstr "文本(_T)"
 
-#: src/lib/ui/searchEntry.ts:160
+#: src/lib/ui/searchEntry.ts:161
 msgid "__Code"
 msgstr "代码(_C)"
 
-#: src/lib/ui/searchEntry.ts:161
+#: src/lib/ui/searchEntry.ts:162
 msgid "__Image"
 msgstr "图片(_I)"
 
-#: src/lib/ui/searchEntry.ts:162
+#: src/lib/ui/searchEntry.ts:163
 msgid "__File"
 msgstr "文件(_F)"
 
-#: src/lib/ui/searchEntry.ts:163
+#: src/lib/ui/searchEntry.ts:164
 msgid "File__s"
 msgstr "文件(_S)"
 
-#: src/lib/ui/searchEntry.ts:164
+#: src/lib/ui/searchEntry.ts:165
 msgid "__Link"
 msgstr "链接(_L)"
 
-#: src/lib/ui/searchEntry.ts:165
+#: src/lib/ui/searchEntry.ts:166
 msgid "C__haracter"
 msgstr "字符(_H)"
 
-#: src/lib/ui/searchEntry.ts:166
+#: src/lib/ui/searchEntry.ts:167
 msgid "Colo__r"
 msgstr "颜色(_R)"
 
-#: src/lib/ui/searchEntry.ts:282
+#: src/lib/ui/searchEntry.ts:283
 msgid "Type to search"
 msgstr "输入以搜索"
 
