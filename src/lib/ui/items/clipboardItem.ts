@@ -10,7 +10,7 @@ import { flagsParamSpec, registerClass } from '../../common/gjs.js';
 import type { Icon } from '../../common/icons.js';
 import { MiddleClickAction } from '../../common/settings.js';
 import { ClipboardEntry } from '../../database/database.js';
-import { VERSION } from '../../misc/compatibility.js';
+import { ButtonMask, VERSION } from '../../misc/compatibility.js';
 import { Shortcut } from '../../misc/shortcuts.js';
 import type { SearchQuery } from '../searchEntry.js';
 import { ClipboardItemHeader } from './clipboardItemHeader.js';
@@ -46,7 +46,7 @@ export class ClipboardItem extends St.Button {
 	) {
 		super({
 			style_class: 'clipboard-item',
-			button_mask: St.ButtonMask.PRIMARY | St.ButtonMask.SECONDARY,
+			button_mask: ButtonMask.PRIMARY | ButtonMask.SECONDARY,
 			x_expand: false,
 			y_expand: false,
 			track_hover: true,
@@ -164,9 +164,9 @@ export class ClipboardItem extends St.Button {
 	private updateMiddleClickAction() {
 		this._middleClickAction = this.ext.settings.get_enum('middle-click-action');
 		if (this._middleClickAction === MiddleClickAction.None) {
-			this.button_mask &= ~St.ButtonMask.MIDDLE;
+			this.button_mask &= ~ButtonMask.MIDDLE;
 		} else {
-			this.button_mask |= St.ButtonMask.MIDDLE;
+			this.button_mask |= ButtonMask.MIDDLE;
 		}
 	}
 
