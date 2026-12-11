@@ -304,7 +304,7 @@ export class SearchEntry extends St.Entry {
 
 		this._itemButton = new St.Button({
 			style_class: 'search-entry-button item-button',
-			button_mask: St.ButtonMask.ONE | St.ButtonMask.TWO,
+			button_mask: St.ButtonMask.PRIMARY | St.ButtonMask.MIDDLE,
 		});
 		left.add_child(this._itemButton);
 
